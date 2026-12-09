@@ -10,7 +10,1592 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --bg-deep: #070b14;
+  --bg-panel: rgba(13, 20, 36, 0.84);
+  --bg-card: rgba(20, 31, 56, 0.7);
+  --bg-card-hover: rgba(28, 43, 76, 0.85);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-accent: rgba(56, 189, 248, 0.38);
+
+  --accent: #38bdf8;
+  --accent-secondary: #fbbf24;
+  --accent-glow: rgba(56, 189, 248, 0.34);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --rank-s: #fbbf24;
+  --rank-a-plus: #38bdf8;
+  --rank-a: #2dd4bf;
+  --rank-a-minus: #a78bfa;
+
+  --font-display: "Chakra Petch", system-ui, -apple-system, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Nền lưới chiến thuật & hào quang */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 42%, black 45%, transparent 95%);
+}
+
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 48% 38%, var(--accent-glow), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(251, 191, 36, 0.08), transparent 40%),
+    radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.08), transparent 40%);
+  transition: background 0.45s ease;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* THANH HUD TRÊN CÙNG */
+.top-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.hud-kicker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.hud-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.slot-pill {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.hud-divider {
+  color: var(--text-muted);
+}
+
+.hud-player-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.overall-pill {
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}
+
+.overall-pill strong {
+  color: var(--accent-secondary);
+  font-size: 13px;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-hud-ghost,
+.btn-hud-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-hud-ghost {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-hud-ghost:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.btn-hud-primary {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #06101e;
+  font-weight: 700;
+  box-shadow: 0 4px 18px var(--accent-glow);
+}
+
+.btn-hud-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* LƯỚI 3 CỘT CHÍNH */
+.creation-grid {
+  display: grid;
+  grid-template-columns: 310px minmax(295px, 0.85fr) minmax(540px, 1.4fr);
+  gap: 14px;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* KHUNG PANEL CHUNG */
+.panel {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.panel-step {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #07101f;
+  background: var(--accent);
+  padding: 4px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panel-header p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.panel-body {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.micro-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.micro-hint {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.subsection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* CỘT 1: ĐỊNH DANH & THIẾT LẬP */
+.identity-block {
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.identity-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.char-name-display {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.level-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--border-accent);
+  font-family: var(--font-display);
+}
+
+.level-badge span {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.level-badge strong {
+  font-size: 18px;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.char-role {
+  margin: 8px 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.char-guild {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.callsign-row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+.callsign-input-wrap {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  background: rgba(7, 11, 20, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  transition: border-color 0.2s ease;
+}
+
+.callsign-input-wrap:focus-within {
+  border-color: var(--accent);
+}
+
+.callsign-prefix {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.callsign-input-wrap input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.btn-mini-reset {
+  border: 0;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.btn-mini-reset:hover {
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.16);
+}
+
+/* Preset Cards */
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preset-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.preset-btn.active {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(20, 31, 56, 0.85));
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.preset-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.preset-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.preset-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.preset-btn.active .preset-chip {
+  background: var(--accent);
+  color: #06101e;
+  font-weight: 700;
+}
+
+/* Kênh liên hệ */
+.comms-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.comm-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+button.comm-item {
+  cursor: pointer;
+}
+
+button.comm-item:hover {
+  border-color: var(--accent);
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.comm-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.comm-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.comm-text small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.comm-text strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+}
+
+button.comm-item:hover .copy-tag {
+  background: var(--accent);
+  color: #06101e;
+  font-weight: 700;
+}
+
+/* Xuất thân */
+.origin-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(56, 189, 248, 0.28);
+}
+
+.origin-item {
+  position: relative;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.origin-item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 13px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.origin-period {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.origin-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.origin-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.origin-highlight {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #fde68a;
+}
+
+/* CỘT 2: SÂN KHẤU NHÂN VẬT */
+.panel-stage {
+  padding: 14px 16px 16px;
+  justify-content: space-between;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.14), transparent 62%),
+    var(--bg-panel);
+}
+
+.stage-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.stage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stage-tag .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.stage-server {
+  color: var(--text-muted);
+}
+
+.character-viewport {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 365px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.holo-rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ring-outer {
+  width: 310px;
+  height: 310px;
+  border: 1px dashed rgba(56, 189, 248, 0.28);
+  animation: spinSlow 28s linear infinite;
+}
+
+.ring-inner {
+  width: 245px;
+  height: 245px;
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  border-top-color: var(--accent);
+  border-bottom-color: var(--accent-secondary);
+  animation: spinReverse 18s linear infinite;
+}
+
+.pedestal-glow {
+  position: absolute;
+  bottom: 14px;
+  width: 240px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--accent-glow), transparent 72%);
+  filter: blur(8px);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.portrait-frame {
+  position: relative;
+  margin: 0;
+  width: min(275px, 82%);
+  aspect-ratio: 320 / 410;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.65),
+    0 0 38px var(--accent-glow);
+  background: linear-gradient(180deg, #0d1628 0%, #070b14 100%);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-3px);
+}
+
+.hero-avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar-emblem {
+  transition: opacity 0.25s ease;
+}
+
+.appearance-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+}
+
+.appear-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appear-pills {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.appear-btn {
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 11, 20, 0.72);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.appear-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.appear-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.perk-chip-btn {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.perk-chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.portrait-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 58%,
+    rgba(7, 11, 20, 0.85) 100%
+  );
+}
+
+.float-badge {
+  position: absolute;
+  z-index: 3;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(8, 13, 24, 0.86);
+  border: 1px solid var(--border-accent);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  text-align: left;
+}
+
+.float-btn {
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.float-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.float-badge small {
+  display: block;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.float-badge strong {
+  font-size: 14px;
+  color: var(--accent-secondary);
+}
+
+.float-top-left {
+  top: 12px;
+  left: 4px;
+}
+
+.float-top-right {
+  top: 12px;
+  right: 4px;
+}
+
+.float-mid-right {
+  bottom: 18px;
+  right: 4px;
+}
+
+.stage-nameplate {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 17, 32, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+}
+
+.stage-callsign {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stage-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.stage-title-row h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.rank-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stage-tagline {
+  margin: 6px 0 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.equipped-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.perk-chip {
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+/* CỘT 3: BẢNG THỐNG KÊ SỨC MẠNH & CHI TIẾT */
+.stats-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.header-left-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-filter-tabs {
+  display: inline-flex;
+  background: rgba(7, 11, 20, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.filter-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+}
+
+.filter-tab.active {
+  background: var(--accent);
+  color: #06101e;
+}
+
+.stats-workspace {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.stats-overview-grid {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.radar-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.radar-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.radar-hint {
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+.radar-svg {
+  width: 100%;
+  height: auto;
+  max-height: 265px;
+  margin: auto 0;
+  overflow: visible;
+}
+
+.radar-node {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.radar-label-text {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  fill: var(--text-secondary);
+  cursor: pointer;
+  transition: fill 0.18s ease;
+}
+
+.radar-label-text.active {
+  fill: var(--accent-secondary);
+  font-weight: 700;
+}
+
+/* Danh sách các chỉ số sức mạnh có thể bấm */
+.stat-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-row-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.2s ease;
+}
+
+.stat-row-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(148, 163, 184, 0.36);
+  transform: translateX(2px);
+}
+
+.stat-row-btn.active {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(20, 31, 56, 0.92));
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.stat-code-box {
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(7, 11, 20, 0.8);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.stat-code-box span {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.stat-code-box strong {
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.rank-S {
+  color: var(--rank-s);
+}
+
+.rank-Ap {
+  color: var(--rank-a-plus);
+}
+
+.rank-A {
+  color: var(--rank-a);
+}
+
+.rank-Am {
+  color: var(--rank-a-minus);
+}
+
+.stat-main-info {
+  min-width: 0;
+}
+
+.stat-title-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-title-line strong {
+  font-size: 12.5px;
+  line-height: 1.28;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-sub-line {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 1px 0 5px;
+  line-height: 1.3;
+}
+
+.stat-bar-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.85);
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stat-right-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+}
+
+.stat-score-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-chevron {
+  color: var(--text-muted);
+  font-size: 16px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.stat-row-btn.active .stat-chevron {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* KHUNG CHI TIẾT THÀNH TÍCH ĐANG CHỌN */
+.inspector-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.92));
+  border: 1px solid var(--border-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: fadeSlideIn 0.24s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inspector-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inspector-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.inspector-cat-pill,
+.inspector-time-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.inspector-cat-pill {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
+}
+
+.inspector-time-pill {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+}
+
+.inspector-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.inspector-source {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.inspector-rank-seal {
+  min-width: 78px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-align: center;
+  background: rgba(7, 11, 20, 0.78);
+  border: 1px solid var(--border-accent);
+  font-family: var(--font-mono);
+}
+
+.inspector-rank-seal small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.inspector-rank-seal strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.inspector-rank-seal span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.inspector-perk-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  font-size: 12.5px;
+  color: #fef3c7;
+}
+
+.inspector-perk-box strong {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-secondary);
+  display: block;
+  margin-bottom: 3px;
+  letter-spacing: 0.05em;
+}
+
+.inspector-highlights {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.inspector-highlights li::marker {
+  color: var(--accent);
+}
+
+.inspector-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.inspector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inspector-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.inspector-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-nav-stat {
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-nav-stat:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.inspector-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* MODAL XÁC NHẬN */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(3, 6, 13, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: #0d1629;
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.modal-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #5eead4;
+}
+
+.modal-dialog h3 {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.modal-sub {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+.modal-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.modal-stat-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-subtle);
+}
+
+.modal-stat-card small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.modal-stat-card strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 60;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid var(--accent);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1280px) {
+  .creation-grid {
+    grid-template-columns: 310px 1fr;
+  }
+  .panel-stats {
+    grid-column: 1 / -1;
+  }
+  .stats-overview-grid {
+    grid-template-columns: 270px 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .top-hud {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .hud-left,
+  .hud-right {
+    justify-content: center;
+  }
+  .creation-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel-stage {
+    order: -1;
+  }
+  .stats-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .radar-svg {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 10px 12px 18px;
+  }
+  .modal-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-row-btn {
+    grid-template-columns: 40px 1fr auto;
+    padding: 9px 10px;
+  }
+}
+
+  </style>
 </head>
 <body>
   <!-- Nền lưới chiến thuật & hào quang động -->
@@ -485,7 +2070,971 @@
   <!-- TOAST THÔNG BÁO -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <script>
+/**
+ * HỒ SƠ NHÂN VẬT & DỮ LIỆU SỨC MẠNH — LÃ TUẤN MINH
+ * -------------------------------------------------------------------
+ * Bạn có thể dễ dàng thêm mới hoặc chỉnh sửa thông tin cá nhân,
+ * phong cách khởi tạo (presets), và danh sách thành tích / chỉ số sức mạnh
+ * ở file này mà không cần đụng vào giao diện chính.
+ */
+
+window.CHARACTER_DATA = {
+  profile: {
+    name: "LÃ TUẤN MINH",
+    slotCode: "ID: LTM-FTU-03",
+    level: 3,
+    levelLabel: "SINH VIÊN NĂM 3",
+    faculty: "Chương trình Chất lượng cao • Kinh tế quốc tế",
+    university: "Đại học Ngoại thương (FTU)",
+    highSchool: "Trường THPT chuyên Lê Hồng Phong, Ninh Bình (Lớp chuyên Anh)",
+    serverLocation: "Văn Quán, Hà Đông, Hà Nội",
+    phone: "0912 300 670",
+    email: "laminh48@gmail.com",
+    bio: "Sinh viên năm 3 chuyên ngành Kinh tế quốc tế (Chất lượng cao) tại Đại học Ngoại thương. Kết hợp nền tảng ngoại ngữ IELTS 7.5, tư duy học thuật vững vàng (GPA 3.4/4.0) cùng tinh thần thể thao và tổ chức sự kiện tại CLB Thể thao FTU."
+  },
+
+  // Các phong cách khởi tạo nhân vật (Character Creation Class Presets)
+  presets: [
+    {
+      id: "strategist",
+      name: "Chiến Lược Gia Kinh Tế",
+      shortName: "KTQT • CLC",
+      badge: "BUILD: HỌC THUẬT & CHIẾN LƯỢC",
+      tagline: "Phân tích kinh tế toàn cầu, kỷ luật học thuật và tư duy hệ thống.",
+      accent: "#38bdf8",
+      accentSecondary: "#fbbf24",
+      glowRgba: "rgba(56, 189, 248, 0.34)",
+      focusStatId: "ftu-gpa",
+      equippedPerks: ["GPA 3.4/4.0", "CLC Kinh tế quốc tế", "Microsoft Office"]
+    },
+    {
+      id: "striker",
+      name: "Tuyển Thủ Bóng Bàn",
+      shortName: "CLB THỂ THAO",
+      badge: "BUILD: PHẢN XẠ & ĐIỀU PHỐI",
+      tagline: "Xây dựng phong trào, điều phối giải đấu nội bộ và gắn kết tập thể.",
+      accent: "#2dd4bf",
+      accentSecondary: "#fb7185",
+      glowRgba: "rgba(45, 212, 191, 0.34)",
+      focusStatId: "table-tennis",
+      equippedPerks: ["Ban chuyên môn Bóng bàn", "Tổ chức giải đấu", "Teamwork"]
+    },
+    {
+      id: "diplomat",
+      name: "Sứ Giả Đa Ngữ",
+      shortName: "IELTS 7.5",
+      badge: "BUILD: NGOẠI NGỮ & GIAO TIẾP",
+      tagline: "Thông thạo 4 kỹ năng tiếng Anh, thuyết trình tự tin và kết nối đa chiều.",
+      accent: "#fbbf24",
+      accentSecondary: "#818cf8",
+      glowRgba: "rgba(251, 191, 36, 0.32)",
+      focusStatId: "ielts",
+      equippedPerks: ["IELTS Academic 7.5", "Cựu chuyên Anh LHP", "Thuyết trình"]
+    }
+  ],
+
+  // Dòng thời gian xuất thân (Origin Lore)
+  origins: [
+    {
+      period: "2024 – nay",
+      title: "Đại học Ngoại thương",
+      subtitle: "Chương trình chất lượng cao, chuyên ngành Kinh tế quốc tế (Sinh viên năm 3)",
+      highlight: "GPA: 3.4 / 4.0"
+    },
+    {
+      period: "2022 – 2024",
+      title: "Trường THPT chuyên Lê Hồng Phong, Ninh Bình",
+      subtitle: "Lớp chuyên Anh",
+      highlight: "Nền tảng Ngoại ngữ & Tư duy chuyên"
+    }
+  ],
+
+  /**
+   * BẢNG THỐNG KÊ SỨC MẠNH & THÀNH TÍCH (POWER STATS)
+   * Bấm vào từng mục trên biểu đồ hoặc danh sách để xem thông tin chi tiết.
+   * Bạn có thể thêm object mới vào mảng này khi muốn bổ sung thành tích mới!
+   */
+  powerStats: [
+    {
+      id: "ielts",
+      code: "LNG",
+      axisLabel: "Ngoại ngữ",
+      category: "certificate",
+      categoryLabel: "Chứng chỉ & Ngoại ngữ",
+      title: "IELTS Academic 7.5",
+      shortSummary: "Thông thạo 4 kỹ năng Nghe • Nói • Đọc • Viết",
+      rank: "S",
+      power: 92,
+      timeframe: "Chứng chỉ quốc tế",
+      source: "Năng lực Ngoại ngữ & Chứng chỉ",
+      rpgEffect: "Mở khóa giao tiếp học thuật quốc tế, đọc hiểu tài liệu kinh tế toàn cầu và thuyết trình song ngữ.",
+      highlights: [
+        "Đạt chứng chỉ IELTS Academic 7.5.",
+        "Thông thạo đồng đều cả 4 kỹ năng: Nghe, Nói, Đọc, Viết.",
+        "Phát triển vững chắc từ nền tảng lớp chuyên Anh THPT chuyên Lê Hồng Phong và môi trường học thuật Đại học Ngoại thương."
+      ],
+      tags: ["Listening", "Speaking", "Reading", "Writing", "IELTS 7.5"]
+    },
+    {
+      id: "ftu-gpa",
+      code: "INT",
+      axisLabel: "Học thuật",
+      category: "education",
+      categoryLabel: "Học vấn chuyên ngành",
+      title: "Đại học Ngoại thương • GPA 3.4/4.0",
+      shortSummary: "CLC Kinh tế quốc tế (Sinh viên năm 3)",
+      rank: "A+",
+      power: 88,
+      timeframe: "2024 – nay",
+      source: "Đại học Ngoại thương (FTU)",
+      rpgEffect: "Tăng mạnh chỉ số Trí tuệ (INT) và khả năng phân tích quy luật thương mại, kinh tế quốc tế.",
+      highlights: [
+        "Sinh viên năm 3 theo học Chương trình Chất lượng cao, chuyên ngành Kinh tế quốc tế tại Đại học Ngoại thương.",
+        "Duy trì kết quả học tập ấn tượng với GPA đạt 3.4/4.0.",
+        "Rèn luyện tư duy phản biện, phân tích kinh tế và học tập trong môi trường năng động."
+      ],
+      tags: ["Kinh tế quốc tế", "Chất lượng cao", "GPA 3.4/4.0", "Năm 3 FTU"]
+    },
+    {
+      id: "table-tennis",
+      code: "AGI",
+      axisLabel: "Thể thao & Tổ chức",
+      category: "activity",
+      categoryLabel: "Hoạt động & Kinh nghiệm",
+      title: "Ban Chuyên môn Bóng bàn FTU",
+      shortSummary: "CLB Thể thao Đại học Ngoại thương",
+      rank: "A",
+      power: 86,
+      timeframe: "2024 – nay",
+      source: "Câu lạc bộ Thể thao Đại học Ngoại thương",
+      rpgEffect: "Cộng hưởng chỉ số Phản xạ (AGI) và Điều phối (CMD) qua công tác chuyên môn và tổ chức giải đấu.",
+      highlights: [
+        "Thành viên Ban chuyên môn bóng bàn tại Câu lạc bộ Thể thao Đại học Ngoại thương (2024 – nay).",
+        "Tham gia xây dựng và triển khai các hoạt động chuyên môn của bộ môn bóng bàn trong câu lạc bộ.",
+        "Phối hợp cùng các thành viên tổ chức buổi tập, giao lưu và các giải đấu nội bộ.",
+        "Rèn luyện kỹ năng làm việc nhóm, quản lý thời gian và giao tiếp trong môi trường tập thể."
+      ],
+      tags: ["Ban chuyên môn", "Bóng bàn", "Tổ chức giải đấu", "CLB Thể thao FTU"]
+    },
+    {
+      id: "le-hong-phong",
+      code: "ORG",
+      axisLabel: "Xuất thân",
+      category: "education",
+      categoryLabel: "Danh hiệu & Nền tảng",
+      title: "Cựu học sinh Chuyên Anh Lê Hồng Phong",
+      shortSummary: "THPT chuyên Lê Hồng Phong, Ninh Bình",
+      rank: "A",
+      power: 85,
+      timeframe: "2022 – 2024",
+      source: "Trường THPT chuyên Lê Hồng Phong, Ninh Bình",
+      rpgEffect: "Nội tại Xuất thân (Origin Perk): Kỷ luật học tập cường độ cao và tư duy ngôn ngữ sắc bén.",
+      highlights: [
+        "Cựu học sinh lớp chuyên Anh, Trường THPT chuyên Lê Hồng Phong, Ninh Bình (niên khóa 2022 – 2024).",
+        "Xây dựng nền móng ngoại ngữ chuyên sâu và tinh thần tự học từ môi trường trường chuyên trọng điểm."
+      ],
+      tags: ["Lớp chuyên Anh", "THPT chuyên LHP", "Ninh Bình", "2022–2024"]
+    },
+    {
+      id: "soft-skills",
+      code: "SOC",
+      axisLabel: "Kỹ năng mềm",
+      category: "skill",
+      categoryLabel: "Kỹ năng mềm & Ngoại khóa",
+      title: "Kỹ năng mềm & Hoạt động ngoại khóa",
+      shortSummary: "Teamwork • Thuyết trình • Quản lý thời gian",
+      rank: "A",
+      power: 87,
+      timeframe: "2024 – nay",
+      source: "Hoạt động trường & CLB",
+      rpgEffect: "Cân bằng đa nhiệm hoàn hảo giữa lịch học chuyên ngành và các hoạt động ngoại khóa tập thể.",
+      highlights: [
+        "Làm việc nhóm và phối hợp nhịp nhàng trong môi trường tập thể.",
+        "Giao tiếp và thuyết trình mạch lạc, tự tin trước đám đông.",
+        "Quản lý thời gian hiệu quả, cân bằng tốt giữa học tập chuyên ngành và hoạt động ngoại khóa.",
+        "Chủ động, giàu tinh thần học hỏi; tích cực tham gia các hoạt động, sự kiện do nhà trường và câu lạc bộ tổ chức."
+      ],
+      tags: ["Làm việc nhóm", "Thuyết trình", "Quản lý thời gian", "Chủ động học hỏi"]
+    },
+    {
+      id: "office-tech",
+      code: "TEC",
+      axisLabel: "Tin học",
+      category: "skill",
+      categoryLabel: "Công cụ & Tin học",
+      title: "Bộ công cụ Microsoft Office",
+      shortSummary: "Thành thạo Word, Excel, PowerPoint",
+      rank: "A-",
+      power: 82,
+      timeframe: "Kỹ năng cốt lõi",
+      source: "Trang bị Tin học văn phòng",
+      rpgEffect: "Vũ khí xử lý dữ liệu học thuật, tổng hợp bảng tính và thiết kế slide báo cáo chuyên nghiệp.",
+      highlights: [
+        "Sử dụng thành thạo bộ công cụ Microsoft Office gồm Word, Excel và PowerPoint.",
+        "Phục vụ hiệu quả cho việc biên soạn báo cáo chuyên ngành, xử lý số liệu và thiết kế bài thuyết trình."
+      ],
+      tags: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"]
+    }
+  ]
+};
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const data = window.CHARACTER_DATA;
+  if (!data) return;
+
+  const state = {
+    activePresetId: data.presets[0].id,
+    activeStatId: data.powerStats[0].id,
+    filter: "all",
+    outfit: "academy",
+    glasses: false,
+    callsign: "MINH_FTU",
+    sfxEnabled: true
+  };
+
+  let audioCtx = null;
+
+  function playUiSound(type) {
+    if (!state.sfxEnabled) return;
+    try {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return;
+      if (!audioCtx) audioCtx = new AudioContextCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "confirm") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === "preset") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(410, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(480, now + 0.055);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      }
+    } catch (_) {
+      // Bỏ qua nếu trình duyệt chặn audio context
+    }
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      toast.classList.remove("visible");
+    }, 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getRankClass(rank) {
+    if (rank === "S") return "rank-S";
+    if (rank === "A+") return "rank-Ap";
+    if (rank === "A-") return "rank-Am";
+    return "rank-A";
+  }
+
+  function getFilteredStats() {
+    if (state.filter === "academic") {
+      return data.powerStats.filter((s) => s.category === "certificate" || s.category === "education");
+    }
+    if (state.filter === "practical") {
+      return data.powerStats.filter((s) => s.category === "activity" || s.category === "skill");
+    }
+    return data.powerStats;
+  }
+
+  function computeOverallPower() {
+    const total = data.powerStats.reduce((sum, item) => sum + item.power, 0);
+    return Math.round(total / data.powerStats.length);
+  }
+
+  function getPerkTargetStatId(perkLabel) {
+    const lower = perkLabel.toLowerCase();
+    if (lower.includes("gpa") || lower.includes("kinh tế")) return "ftu-gpa";
+    if (lower.includes("bóng bàn") || lower.includes("giải đấu")) return "table-tennis";
+    if (lower.includes("ielts")) return "ielts";
+    if (lower.includes("chuyên anh")) return "le-hong-phong";
+    if (lower.includes("office")) return "office-tech";
+    return "soft-skills";
+  }
+
+  function applyThemeFromPreset(preset) {
+    const root = document.documentElement;
+    root.style.setProperty("--accent", preset.accent);
+    root.style.setProperty("--accent-secondary", preset.accentSecondary);
+    root.style.setProperty("--accent-glow", preset.glowRgba);
+
+    const stageBadge = document.getElementById("stage-build-badge");
+    const stageTagline = document.getElementById("stage-tagline");
+    if (stageBadge) stageBadge.textContent = preset.badge;
+    if (stageTagline) stageTagline.textContent = preset.tagline;
+
+    renderEquippedPerks(preset);
+    renderAvatarEmblem(preset.id);
+  }
+
+  function renderAvatarEmblem(presetId) {
+    const container = document.getElementById("avatar-build-emblem");
+    if (!container) return;
+
+    if (presetId === "striker") {
+      container.innerHTML = `
+        <g opacity="0.85">
+          <path d="M52,162 Q82,118 118,108" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <circle cx="52" cy="162" r="7" fill="none" stroke="var(--accent-secondary)" stroke-width="1.8"/>
+          <circle cx="52" cy="162" r="2.5" fill="var(--accent-secondary)"/>
+          <path d="M236,96 L268,96 L258,116 L228,116 Z" fill="rgba(45,212,191,0.14)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="248" y="109" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">AGI+</text>
+        </g>
+      `;
+    } else if (presetId === "diplomat") {
+      container.innerHTML = `
+        <g opacity="0.88">
+          <path d="M48,118 C64,102 64,142 48,126" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+          <path d="M58,112 C78,96 78,148 58,132" fill="none" stroke="var(--accent-secondary)" stroke-width="1.4" opacity="0.7"/>
+          <rect x="226" y="88" width="54" height="20" rx="5" fill="rgba(251,191,36,0.14)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="253" y="101" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">IELTS 7.5</text>
+        </g>
+      `;
+    } else {
+      container.innerHTML = `
+        <g opacity="0.86">
+          <rect x="34" y="86" width="56" height="36" rx="5" fill="rgba(56,189,248,0.1)" stroke="var(--accent)" stroke-width="1.1"/>
+          <polyline points="42,114 52,106 62,109 74,95 82,98" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="228" y="92" width="52" height="20" rx="5" fill="rgba(56,189,248,0.12)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="254" y="105" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">GPA 3.4</text>
+        </g>
+      `;
+    }
+  }
+
+  function renderPresets() {
+    const list = document.getElementById("preset-list");
+    if (!list) return;
+
+    list.innerHTML = data.presets
+      .map((preset) => {
+        const isActive = preset.id === state.activePresetId;
+        return `
+          <button
+            type="button"
+            class="preset-btn ${isActive ? "active" : ""}"
+            data-preset-id="${escapeHtml(preset.id)}"
+            role="radio"
+            aria-checked="${isActive}"
+          >
+            <div>
+              <div class="preset-name">${escapeHtml(preset.name)}</div>
+              <div class="preset-sub">${escapeHtml(preset.tagline)}</div>
+            </div>
+            <span class="preset-chip">${escapeHtml(preset.shortName)}</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderOrigins() {
+    const container = document.getElementById("origin-timeline");
+    if (!container) return;
+
+    container.innerHTML = data.origins
+      .map(
+        (origin) => `
+          <div class="origin-item">
+            <div class="origin-period">${escapeHtml(origin.period)}</div>
+            <div class="origin-title">${escapeHtml(origin.title)}</div>
+            <div class="origin-sub">${escapeHtml(origin.subtitle)}</div>
+            <span class="origin-highlight">${escapeHtml(origin.highlight)}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function renderEquippedPerks(preset) {
+    const container = document.getElementById("equipped-perks");
+    if (!container) return;
+
+    container.innerHTML = preset.equippedPerks
+      .map((perk) => {
+        const targetStatId = getPerkTargetStatId(perk);
+        return `
+          <button
+            type="button"
+            class="perk-chip-btn"
+            data-jump-stat="${escapeHtml(targetStatId)}"
+            title="Bấm để xem chỉ số liên quan"
+          >
+            ✦ ${escapeHtml(perk)}
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderAvatarAppearance() {
+    const outfitAcademy = document.getElementById("outfit-academy");
+    const outfitSport = document.getElementById("outfit-sport");
+    const glassesLayer = document.getElementById("avatar-glasses");
+    const glassesBtn = document.getElementById("btn-toggle-glasses");
+
+    if (outfitAcademy && outfitSport) {
+      outfitAcademy.style.display = state.outfit === "academy" ? "" : "none";
+      outfitSport.style.display = state.outfit === "sport" ? "" : "none";
+    }
+
+    document.querySelectorAll("[data-outfit]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.outfit === state.outfit);
+    });
+
+    if (glassesLayer) {
+      glassesLayer.style.display = state.glasses ? "" : "none";
+    }
+    if (glassesBtn) {
+      glassesBtn.classList.toggle("active", state.glasses);
+      glassesBtn.setAttribute("aria-pressed", String(state.glasses));
+      glassesBtn.textContent = state.glasses ? "Kính: BẬT" : "Kính: TẮT";
+    }
+  }
+
+  function renderRadarChart() {
+    const svg = document.getElementById("power-radar-svg");
+    if (!svg) return;
+
+    const stats = data.powerStats;
+    const count = stats.length;
+    const cx = 160;
+    const cy = 135;
+    const maxRadius = 78;
+    const levels = [25, 50, 75, 100];
+
+    const pointAt = (index, ratio) => {
+      const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
+      return {
+        x: cx + Math.cos(angle) * maxRadius * ratio,
+        y: cy + Math.sin(angle) * maxRadius * ratio,
+        angle
+      };
+    };
+
+    const gridPolygons = levels
+      .map((lvl) => {
+        const pts = stats
+          .map((_, idx) => {
+            const p = pointAt(idx, lvl / 100);
+            return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+          })
+          .join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1" />`;
+      })
+      .join("");
+
+    const axisLines = stats
+      .map((_, idx) => {
+        const p = pointAt(idx, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-width="1" />`;
+      })
+      .join("");
+
+    const dataPoints = stats
+      .map((stat, idx) => {
+        const p = pointAt(idx, stat.power / 100);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      })
+      .join(" ");
+
+    const nodesAndLabels = stats
+      .map((stat, idx) => {
+        const node = pointAt(idx, stat.power / 100);
+        const labelPos = pointAt(idx, 1.24);
+        const isActive = stat.id === state.activeStatId;
+        const anchor =
+          Math.abs(Math.cos(labelPos.angle)) < 0.25
+            ? "middle"
+            : Math.cos(labelPos.angle) > 0
+            ? "start"
+            : "end";
+
+        return `
+          <g class="radar-node" data-stat-id="${escapeHtml(stat.id)}" tabindex="0" role="button" aria-label="Xem ${escapeHtml(stat.title)} (${stat.power} điểm)">
+            <line
+              x1="${node.x.toFixed(1)}"
+              y1="${node.y.toFixed(1)}"
+              x2="${labelPos.x.toFixed(1)}"
+              y2="${labelPos.y.toFixed(1)}"
+              stroke="transparent"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+            <circle
+              cx="${node.x.toFixed(1)}"
+              cy="${node.y.toFixed(1)}"
+              r="16"
+              fill="transparent"
+            />
+            <circle
+              cx="${node.x.toFixed(1)}"
+              cy="${node.y.toFixed(1)}"
+              r="${isActive ? 7.5 : 5}"
+              fill="${isActive ? "var(--accent-secondary)" : "var(--accent)"}"
+              stroke="#070b14"
+              stroke-width="2"
+            />
+            ${
+              isActive
+                ? `<circle cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" r="12" fill="none" stroke="var(--accent-secondary)" stroke-width="1.4" opacity="0.65" />`
+                : ""
+            }
+            <text
+              x="${labelPos.x.toFixed(1)}"
+              y="${(labelPos.y + 3).toFixed(1)}"
+              text-anchor="${anchor}"
+              class="radar-label-text ${isActive ? "active" : ""}"
+            >${escapeHtml(stat.code)} (${stat.power})</text>
+          </g>
+        `;
+      })
+      .join("");
+
+    svg.innerHTML = `
+      ${gridPolygons}
+      ${axisLines}
+      <polygon
+        points="${dataPoints}"
+        fill="var(--accent)"
+        fill-opacity="0.22"
+        stroke="var(--accent)"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+      ${nodesAndLabels}
+    `;
+  }
+
+  function renderStatList() {
+    const list = document.getElementById("stat-bars-list");
+    if (!list) return;
+
+    const visibleStats = getFilteredStats();
+    if (!visibleStats.some((s) => s.id === state.activeStatId) && visibleStats.length > 0) {
+      state.activeStatId = visibleStats[0].id;
+    }
+
+    list.innerHTML = visibleStats
+      .map((stat) => {
+        const isActive = stat.id === state.activeStatId;
+        const rankClass = getRankClass(stat.rank);
+        return `
+          <button
+            type="button"
+            class="stat-row-btn ${isActive ? "active" : ""}"
+            data-stat-id="${escapeHtml(stat.id)}"
+            role="option"
+            aria-selected="${isActive}"
+          >
+            <div class="stat-code-box">
+              <span>${escapeHtml(stat.code)}</span>
+              <strong class="${rankClass}">${escapeHtml(stat.rank)}</strong>
+            </div>
+            <div class="stat-main-info">
+              <div class="stat-title-line">
+                <strong>${escapeHtml(stat.title)}</strong>
+              </div>
+              <div class="stat-sub-line">${escapeHtml(stat.shortSummary)}</div>
+              <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width: ${stat.power}%"></div>
+              </div>
+            </div>
+            <div class="stat-right-score">
+              <span class="stat-score-num">${stat.power}</span>
+              <span class="stat-chevron" aria-hidden="true">›</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderInspector() {
+    const inspector = document.getElementById("stat-inspector");
+    if (!inspector) return;
+
+    const visibleStats = getFilteredStats();
+    const currentIndex = Math.max(
+      0,
+      visibleStats.findIndex((s) => s.id === state.activeStatId)
+    );
+    const stat = visibleStats[currentIndex] || data.powerStats[0];
+    if (!stat) return;
+
+    const rankClass = getRankClass(stat.rank);
+    const highlightsHtml = stat.highlights
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join("");
+    const tagsHtml = stat.tags
+      .map((tag) => `<span class="inspector-tag">#${escapeHtml(tag)}</span>`)
+      .join("");
+
+    // Tạo lại animation nhẹ khi đổi mục
+    inspector.style.animation = "none";
+    void inspector.offsetWidth;
+    inspector.style.animation = "";
+
+    inspector.innerHTML = `
+      <div>
+        <div class="inspector-top">
+          <div>
+            <div class="inspector-badges">
+              <span class="inspector-cat-pill">${escapeHtml(stat.categoryLabel)}</span>
+              <span class="inspector-time-pill">${escapeHtml(stat.timeframe)}</span>
+            </div>
+            <h3 class="inspector-title">${escapeHtml(stat.title)}</h3>
+            <p class="inspector-source">Nguồn / Đơn vị: ${escapeHtml(stat.source)}</p>
+          </div>
+          <div class="inspector-rank-seal">
+            <small>HẠNG</small>
+            <strong class="${rankClass}">${escapeHtml(stat.rank)}</strong>
+            <span>${stat.power}/100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-perk-box">
+        <strong>HIỆU ỨNG SỨC MẠNH NHÂN VẬT</strong>
+        <span>${escapeHtml(stat.rpgEffect)}</span>
+      </div>
+
+      <ul class="inspector-highlights">
+        ${highlightsHtml}
+      </ul>
+
+      <div class="inspector-footer">
+        <div class="inspector-tags">
+          ${tagsHtml}
+        </div>
+        <div class="inspector-nav">
+          <button type="button" class="btn-nav-stat" id="btn-prev-stat">‹ Trước</button>
+          <span class="inspector-index">${currentIndex + 1} / ${visibleStats.length}</span>
+          <button type="button" class="btn-nav-stat" id="btn-next-stat">Tiếp ›</button>
+        </div>
+      </div>
+    `;
+
+    const prevBtn = document.getElementById("btn-prev-stat");
+    const nextBtn = document.getElementById("btn-next-stat");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        const nextIdx = (currentIndex - 1 + visibleStats.length) % visibleStats.length;
+        selectStat(visibleStats[nextIdx].id, true);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const nextIdx = (currentIndex + 1) % visibleStats.length;
+        selectStat(visibleStats[nextIdx].id, true);
+      });
+    }
+  }
+
+  function selectStat(statId, playSound = true) {
+    state.activeStatId = statId;
+    if (playSound) playUiSound("click");
+    renderStatList();
+    renderRadarChart();
+    renderInspector();
+  }
+
+  function selectPreset(presetId) {
+    const preset = data.presets.find((p) => p.id === presetId);
+    if (!preset) return;
+
+    state.activePresetId = preset.id;
+    // Tự động gợi ý trang phục phù hợp khi chuyển preset bóng bàn / chiến lược
+    if (preset.id === "striker") {
+      state.outfit = "sport";
+    } else if (preset.id === "strategist" || preset.id === "diplomat") {
+      state.outfit = "academy";
+    }
+
+    playUiSound("preset");
+    renderPresets();
+    applyThemeFromPreset(preset);
+    renderAvatarAppearance();
+
+    // Đưa filter về Tất cả nếu chỉ số trọng tâm đang bị ẩn
+    const visibleIds = getFilteredStats().map((s) => s.id);
+    if (!visibleIds.includes(preset.focusStatId)) {
+      state.filter = "all";
+      updateFilterTabsUi();
+    }
+    selectStat(preset.focusStatId, false);
+  }
+
+  function updateFilterTabsUi() {
+    document.querySelectorAll("#stat-filter-tabs .filter-tab").forEach((tab) => {
+      const active = tab.dataset.filter === state.filter;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function syncCallsign(rawVal) {
+    const clean = (rawVal || "").trim() || "MINH_FTU";
+    state.callsign = clean;
+    const stageCallsign = document.getElementById("stage-callsign");
+    if (stageCallsign) stageCallsign.textContent = `// ${clean}`;
+  }
+
+  async function copyText(text, label) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      playUiSound("click");
+      showToast(`Đã sao chép ${label}: ${text}`);
+    } catch (_) {
+      showToast(`${label}: ${text}`);
+    }
+  }
+
+  function openConfirmModal() {
+    const modal = document.getElementById("confirm-modal");
+    if (!modal) return;
+
+    const activePreset =
+      data.presets.find((p) => p.id === state.activePresetId) || data.presets[0];
+    const overall = computeOverallPower();
+
+    document.getElementById("modal-char-name").textContent = data.profile.name;
+    document.getElementById("modal-callsign").textContent = `// ${state.callsign}`;
+    document.getElementById("modal-preset-name").textContent = activePreset.name;
+
+    const grid = document.getElementById("modal-summary-grid");
+    grid.innerHTML = `
+      <div class="modal-stat-card">
+        <small>CHUYÊN NGÀNH</small>
+        <strong>${escapeHtml(data.profile.faculty)}</strong>
+      </div>
+      <div class="modal-stat-card">
+        <small>TRƯỜNG ĐÀO TẠO</small>
+        <strong>${escapeHtml(data.profile.university)} (GPA 3.4/4.0)</strong>
+      </div>
+      <div class="modal-stat-card">
+        <small>CHỨNG CHỈ NỔI BẬT</small>
+        <strong>IELTS Academic 7.5 • Chuyên Anh LHP</strong>
+      </div>
+      <div class="modal-stat-card">
+        <small>TỔNG LỰC CHIẾN</small>
+        <strong>${overall} / 100 • ${data.powerStats.length} Thành tích</strong>
+      </div>
+      <div class="modal-stat-card">
+        <small>HOẠT ĐỘNG CLB</small>
+        <strong>Ban chuyên môn Bóng bàn • CLB Thể thao FTU</strong>
+      </div>
+      <div class="modal-stat-card">
+        <small>LIÊN HỆ</small>
+        <strong>${escapeHtml(data.profile.phone)} • ${escapeHtml(data.profile.email)}</strong>
+      </div>
+    `;
+
+    playUiSound("confirm");
+    modal.hidden = false;
+  }
+
+  function closeConfirmModal() {
+    const modal = document.getElementById("confirm-modal");
+    if (modal) modal.hidden = true;
+  }
+
+  function bindEvents() {
+    // Chọn Build Preset
+    document.getElementById("preset-list")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-preset-id]");
+      if (btn) selectPreset(btn.dataset.presetId);
+    });
+
+    // Click nút trang bị hoặc huy hiệu nổi trên sân khấu -> nhảy tới chỉ số tương ứng
+    document.querySelector(".panel-stage")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-jump-stat]");
+      if (!btn) return;
+      state.filter = "all";
+      updateFilterTabsUi();
+      selectStat(btn.dataset.jumpStat, true);
+    });
+
+    // Click danh sách chỉ số sức mạnh
+    document.getElementById("stat-bars-list")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-stat-id]");
+      if (btn) selectStat(btn.dataset.statId, true);
+    });
+
+    // Click trực tiếp đỉnh trên Radar SVG
+    const radarSvg = document.getElementById("power-radar-svg");
+    if (radarSvg) {
+      radarSvg.addEventListener("click", (e) => {
+        const node = e.target.closest("[data-stat-id]");
+        if (!node) return;
+        state.filter = "all";
+        updateFilterTabsUi();
+        selectStat(node.dataset.statId, true);
+      });
+      radarSvg.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const node = e.target.closest("[data-stat-id]");
+          if (!node) return;
+          e.preventDefault();
+          state.filter = "all";
+          updateFilterTabsUi();
+          selectStat(node.dataset.statId, true);
+        }
+      });
+    }
+
+    // Filter tabs
+    document.getElementById("stat-filter-tabs")?.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-filter]");
+      if (!tab) return;
+      state.filter = tab.dataset.filter;
+      playUiSound("click");
+      updateFilterTabsUi();
+      renderStatList();
+      renderInspector();
+    });
+
+    // Callsign input & reset
+    const callsignInput = document.getElementById("callsign-input");
+    callsignInput?.addEventListener("input", (e) => syncCallsign(e.target.value));
+    document.getElementById("btn-reset-callsign")?.addEventListener("click", () => {
+      if (callsignInput) callsignInput.value = "MINH_FTU";
+      syncCallsign("MINH_FTU");
+      playUiSound("click");
+      showToast("Đã đặt lại mã định danh mặc định");
+    });
+
+    // Trang phục & Phụ kiện ngoại hình
+    document.querySelectorAll("[data-outfit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.outfit = btn.dataset.outfit;
+        playUiSound("click");
+        renderAvatarAppearance();
+      });
+    });
+
+    document.getElementById("btn-toggle-glasses")?.addEventListener("click", () => {
+      state.glasses = !state.glasses;
+      playUiSound("click");
+      renderAvatarAppearance();
+    });
+
+    // Copy liên hệ
+    document.querySelectorAll(".comm-item[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText(btn.dataset.copy, btn.dataset.label || "Thông tin");
+      });
+    });
+
+    // Toggle SFX
+    const sfxBtn = document.getElementById("btn-sfx-toggle");
+    sfxBtn?.addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      const label = document.getElementById("sfx-label");
+      if (label) label.textContent = state.sfxEnabled ? "SFX: BẬT" : "SFX: TẮT";
+      sfxBtn.setAttribute("aria-pressed", String(state.sfxEnabled));
+      if (state.sfxEnabled) playUiSound("click");
+    });
+
+    // Modal xác nhận
+    document.getElementById("btn-confirm-character")?.addEventListener("click", openConfirmModal);
+    document.getElementById("btn-close-modal")?.addEventListener("click", closeConfirmModal);
+    document.getElementById("btn-continue-edit")?.addEventListener("click", closeConfirmModal);
+    document.getElementById("confirm-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "confirm-modal") closeConfirmModal();
+    });
+    document.getElementById("btn-copy-summary")?.addEventListener("click", () => {
+      const activePreset =
+        data.presets.find((p) => p.id === state.activePresetId) || data.presets[0];
+      const summary = [
+        `NHÂN VẬT: ${data.profile.name} (// ${state.callsign})`,
+        `PHONG CÁCH: ${activePreset.name}`,
+        `HỌC VẤN: ${data.profile.university} — ${data.profile.faculty} (GPA 3.4/4.0)`,
+        `CHỨNG CHỈ: IELTS Academic 7.5 | Cựu học sinh chuyên Anh THPT chuyên Lê Hồng Phong, Ninh Bình`,
+        `HOẠT ĐỘNG: Thành viên Ban chuyên môn bóng bàn — CLB Thể thao ĐH Ngoại thương`,
+        `LIÊN HỆ: ${data.profile.phone} | ${data.profile.email} | ${data.profile.serverLocation}`
+      ].join("\n");
+      copyText(summary, "tóm tắt hồ sơ");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeConfirmModal();
+    });
+  }
+
+  function init() {
+    const overall = computeOverallPower();
+    const overallHud = document.getElementById("hud-overall-power");
+    const stageScore = document.getElementById("stage-power-score");
+    if (overallHud) overallHud.textContent = String(overall);
+    if (stageScore) stageScore.textContent = String(overall);
+
+    renderPresets();
+    renderOrigins();
+    applyThemeFromPreset(data.presets[0]);
+    renderAvatarAppearance();
+    renderStatList();
+    renderRadarChart();
+    renderInspector();
+    bindEvents();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+  </script>
 </body>
 </html>
