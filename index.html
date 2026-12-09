@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LÃ TUẤN MINH — Tạo Nhân Vật & Bảng Sức Mạnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Nền lưới chiến thuật & hào quang động -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- THANH HUD TRÊN CÙNG -->
+    <header class="top-hud">
+      <div class="hud-left">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span class="hud-kicker">NEW CHARACTER // KHỞI TẠO NHÂN VẬT</span>
+      </div>
+
+      <div class="hud-center">
+        <span class="slot-pill" id="hud-slot-code">ID: LTM-FTU-03</span>
+        <span class="hud-divider">•</span>
+        <span class="hud-player-name" id="hud-player-name">LÃ TUẤN MINH</span>
+        <span class="hud-divider">•</span>
+        <span class="overall-pill">TỔNG LỰC CHIẾN: <strong id="hud-overall-power">87</strong></span>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" class="btn-hud-ghost" id="btn-sfx-toggle" aria-pressed="true" title="Bật hoặc tắt âm thanh hiệu ứng UI">
+          <span class="btn-icon" aria-hidden="true">♪</span>
+          <span id="sfx-label">SFX: BẬT</span>
+        </button>
+        <button type="button" class="btn-hud-primary" id="btn-confirm-character">
+          <span>Xác nhận nhân vật</span>
+          <span aria-hidden="true">▸</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- LƯỚI CHÍNH 3 CỘT TẠO NHÂN VẬT -->
+    <main class="creation-grid">
+      <!-- CỘT 1: HỒ SƠ & THIẾT LẬP NHÂN VẬT -->
+      <section class="panel panel-profile" aria-label="Thông tin và khởi tạo nhân vật">
+        <div class="panel-header">
+          <span class="panel-step">01</span>
+          <div>
+            <h2>HỒ SƠ NHÂN VẬT</h2>
+            <p>Danh tính, xuất thân &amp; thông tin cá nhân</p>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Thẻ định danh -->
+          <div class="identity-block">
+            <div class="identity-top">
+              <div>
+                <div class="micro-label">TÊN NHÂN VẬT</div>
+                <h1 class="char-name-display" id="profile-name">LÃ TUẤN MINH</h1>
+              </div>
+              <div class="level-badge">
+                <span>NĂM</span>
+                <strong>03</strong>
+              </div>
+            </div>
+            <p class="char-role" id="profile-faculty">Chương trình Chất lượng cao • Kinh tế quốc tế</p>
+            <p class="char-guild" id="profile-university">Đại học Ngoại thương (FTU)</p>
+
+            <div class="callsign-row">
+              <label for="callsign-input" class="micro-label">MÃ ĐỊNH DANH IN-GAME (TÙY CHỈNH)</label>
+              <div class="callsign-input-wrap">
+                <span class="callsign-prefix">//</span>
+                <input
+                  id="callsign-input"
+                  type="text"
+                  maxlength="20"
+                  value="MINH_FTU"
+                  placeholder="Nhập biệt danh..."
+                  autocomplete="off"
+                />
+                <button type="button" class="btn-mini-reset" id="btn-reset-callsign" title="Đặt lại mặc định">↺</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chọn phong cách khởi tạo -->
+          <div class="subsection">
+            <div class="subsection-head">
+              <span class="micro-label">CHỌN PHONG CÁCH KHỞI TẠO (BUILD)</span>
+              <span class="micro-hint">Đổi hào quang</span>
+            </div>
+            <div class="preset-list" id="preset-list" role="radiogroup" aria-label="Phong cách khởi tạo nhân vật"></div>
+          </div>
+
+          <!-- Thông tin liên hệ -->
+          <div class="subsection">
+            <div class="subsection-head">
+              <span class="micro-label">KÊNH LIÊN HỆ &amp; TỌA ĐỘ</span>
+              <span class="micro-hint">Bấm để sao chép</span>
+            </div>
+            <div class="comms-grid">
+              <button type="button" class="comm-item" data-copy="0912 300 670" data-label="Số điện thoại">
+                <span class="comm-icon" aria-hidden="true">☎</span>
+                <span class="comm-text">
+                  <small>ĐIỆN THOẠI</small>
+                  <strong>0912 300 670</strong>
+                </span>
+                <span class="copy-tag">COPY</span>
+              </button>
+
+              <button type="button" class="comm-item" data-copy="laminh48@gmail.com" data-label="Email">
+                <span class="comm-icon" aria-hidden="true">✉</span>
+                <span class="comm-text">
+                  <small>EMAIL</small>
+                  <strong>laminh48@gmail.com</strong>
+                </span>
+                <span class="copy-tag">COPY</span>
+              </button>
+
+              <div class="comm-item comm-static">
+                <span class="comm-icon" aria-hidden="true">⌖</span>
+                <span class="comm-text">
+                  <small>CĂN CỨ (ĐỊA CHỈ)</small>
+                  <strong>Văn Quán, Hà Đông, Hà Nội</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lịch sử xuất thân -->
+          <div class="subsection">
+            <div class="subsection-head">
+              <span class="micro-label">XUẤT THÂN (ORIGIN LORE)</span>
+            </div>
+            <div class="origin-timeline" id="origin-timeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT 2: SÂN KHẤU NHÂN VẬT (LIVE CHARACTER PREVIEW) -->
+      <section class="panel panel-stage" aria-label="Sân khấu xem trước nhân vật">
+        <div class="stage-top-meta">
+          <div class="stage-tag">
+            <span class="dot"></span>
+            <span id="stage-build-badge">BUILD: HỌC THUẬT &amp; CHIẾN LƯỢC</span>
+          </div>
+          <div class="stage-server">SERVER: HÀ NỘI</div>
+        </div>
+
+        <div class="character-viewport">
+          <!-- Vòng tròn chiến thuật phía sau -->
+          <div class="holo-rings" aria-hidden="true">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-inner"></div>
+            <div class="pedestal-glow"></div>
+          </div>
+
+          <!-- Chỉ số nổi xung quanh nhân vật -->
+          <div class="float-badge float-top-left">
+            <small>POWER</small>
+            <strong id="stage-power-score">87</strong>
+          </div>
+          <button type="button" class="float-badge float-top-right float-btn" data-jump-stat="ielts" title="Xem chi tiết IELTS Academic 7.5">
+            <small>IELTS</small>
+            <strong>7.5</strong>
+          </button>
+          <button type="button" class="float-badge float-mid-right float-btn" data-jump-stat="ftu-gpa" title="Xem chi tiết GPA Đại học Ngoại thương">
+            <small>GPA</small>
+            <strong>3.4/4.0</strong>
+          </button>
+
+          <!-- Khung nhân vật SVG tương tác theo phong cách RPG -->
+          <figure class="portrait-frame" id="portrait-frame">
+            <svg
+              id="hero-avatar-svg"
+              viewBox="0 0 320 410"
+              class="hero-avatar-svg"
+              role="img"
+              aria-label="Minh họa nhân vật game Lã Tuấn Minh"
+            >
+              <defs>
+                <linearGradient id="bgStageGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f1d38" />
+                  <stop offset="65%" stop-color="#091122" />
+                  <stop offset="100%" stop-color="#060a14" />
+                </linearGradient>
+                <radialGradient id="auraCoreGrad" cx="50%" cy="42%" r="55%">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34" />
+                  <stop offset="60%" stop-color="var(--accent-secondary)" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#060a14" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="skinToneGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f3cdb4" />
+                  <stop offset="100%" stop-color="#deb092" />
+                </linearGradient>
+                <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="60%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#090e1a" />
+                </linearGradient>
+                <linearGradient id="blazerGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e2d4a" />
+                  <stop offset="55%" stop-color="#111c33" />
+                  <stop offset="100%" stop-color="#0b1324" />
+                </linearGradient>
+                <linearGradient id="jerseyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#132944" />
+                  <stop offset="60%" stop-color="#0d1e33" />
+                  <stop offset="100%" stop-color="#081322" />
+                </linearGradient>
+                <linearGradient id="rimAccentGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" />
+                  <stop offset="100%" stop-color="var(--accent-secondary)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Nền khung chân dung -->
+              <rect width="320" height="410" fill="url(#bgStageGrad)" />
+              <circle cx="160" cy="175" r="150" fill="url(#auraCoreGrad)" />
+
+              <!-- Khung hình học nền sau vai -->
+              <polygon
+                points="160,34 274,100 274,232 160,298 46,232 46,100"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-opacity="0.2"
+                stroke-width="1.2"
+                stroke-dasharray="6 5"
+              />
+              <polygon
+                points="160,54 256,110 256,222 160,278 64,222 64,110"
+                fill="none"
+                stroke="var(--accent-secondary)"
+                stroke-opacity="0.16"
+                stroke-width="1"
+              />
+
+              <!-- Hào quang riêng theo Build Preset -->
+              <g id="avatar-build-emblem" class="avatar-emblem"></g>
+
+              <!-- Tóc phía sau -->
+              <path
+                d="M107,132 C104,88 127,61 160,60 C193,61 216,88 213,132 C212,148 206,162 200,168 L120,168 C114,162 108,148 107,132 Z"
+                fill="#0b1120"
+              />
+
+              <!-- Cổ & bóng cổ -->
+              <path d="M141,191 L179,191 L183,240 L137,240 Z" fill="url(#skinToneGrad)" />
+              <path d="M141,191 Q160,210 179,191 L179,207 Q160,218 141,207 Z" fill="#c28e70" opacity="0.55" />
+
+              <!-- Trang phục 1: Học viện Kinh tế Quốc tế (Blazer + Sơ mi + Cà vạt) -->
+              <g id="outfit-academy">
+                <!-- Sơ mi bên trong -->
+                <path d="M126,230 L160,248 L194,230 L185,332 L135,332 Z" fill="#e2e8f0" />
+                <path d="M136,228 L160,256 L146,268 L128,242 Z" fill="#f8fafc" />
+                <path d="M184,228 L160,256 L174,268 L192,242 Z" fill="#f8fafc" />
+                <!-- Cà vạt chiến lược -->
+                <polygon points="154,248 166,248 168,262 152,262" fill="#0f172a" />
+                <polygon points="153,262 167,262 172,334 160,348 148,334" fill="#1e293b" />
+                <rect x="151" y="294" width="18" height="3.5" rx="1.5" fill="url(#rimAccentGrad)" />
+
+                <!-- Thân áo Blazer -->
+                <path
+                  d="M60,395 C64,312 78,266 112,248 L138,236 L154,344 L166,344 L182,236 L208,248 C242,266 256,312 260,395 Z"
+                  fill="url(#blazerGrad)"
+                />
+                <!-- Ve áo Blazer -->
+                <polygon points="138,236 120,252 135,288 124,295 154,352" fill="#253657" />
+                <polygon points="182,236 200,252 185,288 196,295 166,352" fill="#253657" />
+                <!-- Viền sáng công nghệ trên vai & ve áo -->
+                <path
+                  d="M78,312 C86,274 102,256 120,248"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+                <path
+                  d="M242,312 C234,274 218,256 200,248"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+                <!-- Huy hiệu FTU trên ngực trái -->
+                <rect x="193" y="296" width="32" height="14" rx="4" fill="#091224" stroke="var(--accent-secondary)" stroke-width="1.2" />
+                <text x="209" y="306" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">FTU</text>
+              </g>
+
+              <!-- Trang phục 2: Áo đấu Bóng bàn CLB Thể thao FTU (ẩn mặc định hoặc chuyển đổi) -->
+              <g id="outfit-sport" style="display: none;">
+                <path
+                  d="M60,395 C64,310 80,264 114,246 L140,235 L160,254 L180,235 L206,246 C240,264 256,310 260,395 Z"
+                  fill="url(#jerseyGrad)"
+                />
+                <!-- Đường cắt năng lượng chéo -->
+                <polygon points="94,395 186,246 206,254 128,395" fill="var(--accent)" opacity="0.22" />
+                <polygon points="118,395 204,254 214,260 138,395" fill="var(--accent-secondary)" opacity="0.28" />
+                <!-- Cổ áo thể thao -->
+                <path d="M138,234 L160,260 L182,234" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                <!-- Vợt bóng bàn & bóng xoáy bên cạnh -->
+                <g transform="translate(218, 286) rotate(-18)">
+                  <rect x="-5" y="36" width="10" height="30" rx="4" fill="#b45309" stroke="#fde68a" stroke-width="1" />
+                  <ellipse cx="0" cy="14" rx="22" ry="25" fill="#e11d48" stroke="#fda4af" stroke-width="2" />
+                  <ellipse cx="-6" cy="8" rx="8" ry="12" fill="#ffffff" opacity="0.12" />
+                </g>
+                <circle cx="246" cy="242" r="7" fill="#f8fafc" stroke="var(--accent)" stroke-width="1.5" />
+                <path d="M214,226 Q236,216 254,234" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+                <!-- Huy hiệu CLB Thể thao -->
+                <rect x="188" y="295" width="38" height="14" rx="4" fill="#071322" stroke="var(--accent)" stroke-width="1.2" />
+                <text x="207" y="305" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">SPORTS</text>
+              </g>
+
+              <!-- Tai -->
+              <path d="M116,133 C109,133 108,154 117,158" fill="#dfb193" stroke="#b98365" stroke-width="1" />
+              <path d="M204,133 C211,133 212,154 203,158" fill="#dfb193" stroke="#b98365" stroke-width="1" />
+
+              <!-- Khuôn mặt -->
+              <path
+                d="M117,122 C117,158 131,189 160,198 C189,189 203,158 203,122 C203,86 184,72 160,72 C136,72 117,86 117,122 Z"
+                fill="url(#skinToneGrad)"
+              />
+              <!-- Bóng má nhẹ -->
+              <path d="M123,150 Q129,178 160,192 Q142,190 129,174 Z" fill="#cb9677" opacity="0.28" />
+
+              <!-- Lông mày sắc nét -->
+              <path d="M129,117 Q141,113 151,118" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <path d="M169,118 Q179,113 191,117" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Mắt trái & phải -->
+              <g>
+                <ellipse cx="141" cy="131" rx="8.5" ry="5.2" fill="#ffffff" />
+                <circle cx="141.5" cy="131" r="4.3" fill="#0f172a" />
+                <circle cx="143" cy="129.5" r="1.4" fill="#38bdf8" />
+                <path d="M131,129 Q141,123 150,130" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <g>
+                <ellipse cx="179" cy="131" rx="8.5" ry="5.2" fill="#ffffff" />
+                <circle cx="178.5" cy="131" r="4.3" fill="#0f172a" />
+                <circle cx="180" cy="129.5" r="1.4" fill="#38bdf8" />
+                <path d="M170,130 Q179,123 189,129" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+
+              <!-- Mũi & Nụ cười tự tin -->
+              <path d="M160,134 L158,152 L163,154" fill="none" stroke="#c38d6f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M148,169 Q160,175 173,167" fill="none" stroke="#9f654c" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Kính trí thức (tùy chọn bật/tắt trong tạo nhân vật) -->
+              <g id="avatar-glasses" style="display: none;">
+                <rect x="126" y="122" width="28" height="17" rx="4" fill="rgba(56, 189, 248, 0.14)" stroke="#cbd5e1" stroke-width="2.1" />
+                <rect x="166" y="122" width="28" height="17" rx="4" fill="rgba(56, 189, 248, 0.14)" stroke="#cbd5e1" stroke-width="2.1" />
+                <line x1="154" y1="129" x2="166" y2="129" stroke="#cbd5e1" stroke-width="2.1" />
+                <line x1="118" y1="128" x2="126" y2="129" stroke="#cbd5e1" stroke-width="1.8" />
+                <line x1="194" y1="129" x2="202" y2="128" stroke="#cbd5e1" stroke-width="1.8" />
+              </g>
+
+              <!-- Tóc mái trước nhiều lớp -->
+              <path
+                d="M111,128 C108,82 132,58 161,58 C192,58 214,84 210,126 C204,104 195,94 185,91 C188,101 187,111 180,118 C178,104 170,94 157,90 C158,103 151,114 142,121 C142,108 136,100 128,96 C125,107 120,118 111,128 Z"
+                fill="url(#hairGrad)"
+              />
+              <!-- Điểm nhấn ánh sáng trên tóc -->
+              <path
+                d="M132,74 Q162,62 192,76"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                opacity="0.55"
+              />
+              <path
+                d="M167,82 Q184,86 196,98"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                opacity="0.22"
+              />
+            </svg>
+            <div class="portrait-scanline" aria-hidden="true"></div>
+          </figure>
+        </div>
+
+        <!-- Tùy chỉnh ngoại hình nhanh (Character Creator Controls) -->
+        <div class="appearance-controls" aria-label="Tùy chỉnh ngoại hình nhân vật">
+          <div class="appear-group">
+            <span class="micro-label">TRANG PHỤC</span>
+            <div class="appear-pills">
+              <button type="button" class="appear-btn active" data-outfit="academy">Học viện FTU</button>
+              <button type="button" class="appear-btn" data-outfit="sport">Bóng bàn FTU</button>
+            </div>
+          </div>
+          <div class="appear-group">
+            <span class="micro-label">PHỤ KIỆN</span>
+            <button type="button" class="appear-btn" id="btn-toggle-glasses" aria-pressed="false">Kính: TẮT</button>
+          </div>
+        </div>
+
+        <!-- Bảng tên nhân vật dưới chân bệ -->
+        <div class="stage-nameplate">
+          <div class="stage-callsign" id="stage-callsign">// MINH_FTU</div>
+          <div class="stage-title-row">
+            <h2>LÃ TUẤN MINH</h2>
+            <span class="rank-chip" id="stage-level-tag">SINH VIÊN NĂM 3</span>
+          </div>
+          <p class="stage-tagline" id="stage-tagline">
+            Phân tích kinh tế toàn cầu, kỷ luật học thuật và tư duy hệ thống.
+          </p>
+
+          <div class="equipped-perks">
+            <span class="micro-label">TRANG BỊ KÍCH HOẠT (BẤM ĐỂ XEM CHỈ SỐ):</span>
+            <div class="perk-chips" id="equipped-perks"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT 3: BẢNG THỐNG KÊ SỨC MẠNH & CHI TIẾT TỪNG MỤC -->
+      <section class="panel panel-stats" aria-label="Bảng thống kê sức mạnh và thành tích">
+        <div class="panel-header stats-header">
+          <div class="header-left-group">
+            <span class="panel-step">02</span>
+            <div>
+              <h2>BẢNG THỐNG KÊ SỨC MẠNH</h2>
+              <p>Bấm vào từng thành tích hoặc đỉnh biểu đồ để xem chi tiết</p>
+            </div>
+          </div>
+          <div class="stat-filter-tabs" id="stat-filter-tabs" role="tablist" aria-label="Lọc thành tích">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-filter="academic" role="tab" aria-selected="false">Học vấn &amp; Chứng chỉ</button>
+            <button type="button" class="filter-tab" data-filter="practical" role="tab" aria-selected="false">Hoạt động &amp; Kỹ năng</button>
+          </div>
+        </div>
+
+        <div class="stats-workspace">
+          <!-- Khu vực trên: Radar + Danh sách các mục sức mạnh -->
+          <div class="stats-overview-grid">
+            <!-- Biểu đồ Radar 6 trục tương tác -->
+            <div class="radar-card">
+              <div class="radar-title-row">
+                <span class="micro-label">BIỂU ĐỒ LỤC GIÁC</span>
+                <span class="radar-hint">Bấm đỉnh để chọn</span>
+              </div>
+              <svg id="power-radar-svg" viewBox="0 0 320 270" class="radar-svg" role="img" aria-label="Biểu đồ thống kê sức mạnh 6 chỉ số"></svg>
+            </div>
+
+            <!-- Danh sách 6 thành tích / chỉ số sức mạnh có thể bấm từng cái -->
+            <div class="stat-bars-list" id="stat-bars-list" role="listbox" aria-label="Danh sách thành tích và chỉ số sức mạnh"></div>
+          </div>
+
+          <!-- Khu vực dưới: Bảng xem chi tiết thành tích đang được bấm chọn -->
+          <article class="inspector-card" id="stat-inspector" aria-live="polite"></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL XÁC NHẬN TẠO NHÂN VẬT -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="btn-close-modal" aria-label="Đóng cửa sổ">✕</button>
+      <div class="modal-badge">CHARACTER CREATED // SẴN SÀNG</div>
+      <h3 id="modal-title">HỒ SƠ NHÂN VẬT ĐÃ HOÀN TẤT</h3>
+      <p class="modal-sub">
+        Nhân vật <strong id="modal-char-name">LÃ TUẤN MINH</strong> (<span id="modal-callsign">// MINH_FTU</span>) đã sẵn sàng bước vào hành trình mới với phong cách <strong id="modal-preset-name">Chiến Lược Gia Kinh Tế</strong>.
+      </p>
+
+      <div class="modal-summary-grid" id="modal-summary-grid"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-hud-ghost" id="btn-copy-summary">Sao chép tóm tắt hồ sơ</button>
+        <button type="button" class="btn-hud-primary" id="btn-continue-edit">Tiếp tục xem nhân vật</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
